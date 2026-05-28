@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetQuest IA</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+      padding-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 25px;
+      margin: 25px 0;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+
+    h2 {
+      color: #22d3ee;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #0ea5e9;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #0284c7;
+      transform: scale(1.03);
+    }
+
+    .quiz button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .success {
+      color: #4ade80;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .error {
+      color: #f87171;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table, th, td {
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255,255,255,0.05);
+      margin-top: 40px;
+    }
+
+    .stars {
+      font-size: 1.5rem;
+      color: gold;
+      margin-top: 10px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 500px;
+      border-radius: 15px;
+      border: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>NetQuest IA</h1>
+    <p>
+      Bienvenido a una aventura educativa interactiva donde aprenderás sobre Hardware,
+      Redes de Computadoras e Inteligencia Artificial mediante retos y misiones.
+    </p>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Registro del Participante</h2>
+      <input type="text" id="nombre" placeholder="Ingresa tu nombre" />
+      <button onclick="guardarNombre()">Guardar Participante</button>
+      <p id="usuarioActual"></p>
+    </div>
+
+    <div class="card quiz">
+      <h2>🌍 Mundo 1 - Hardware Hero</h2>
+      <p>¿Cuál es el componente encargado de procesar información?</p>
+
+      <button onclick="respuesta(true, 'm1')">CPU</button>
+      <button onclick="respuesta(false, 'm1')">RAM</button>
+      <button onclick="respuesta(false, 'm1')">SSD</button>
+      <button onclick="respuesta(false, 'm1')">Fuente de Poder</button>
+
+      <p id="m1"></p>
+    </div>
+
+    <div class="card quiz">
+      <h2>🌍 Mundo 2 - Red Challenge</h2>
+      <p>¿Qué significa LAN?</p>
+
+      <button onclick="respuesta(true, 'm2')">Local Area Network</button>
+      <button onclick="respuesta(false, 'm2')">Long Access Node</button>
+      <button onclick="respuesta(false, 'm2')">Large Analog Network</button>
+      <button onclick="respuesta(false, 'm2')">Link Area Number</button>
+
+      <p id="m2"></p>
+    </div>
+
+    <div class="card quiz">
+      <h2>🌍 Mundo 3 - IA en el Aula</h2>
+      <p>¿Cuál de las siguientes herramientas utiliza Inteligencia Artificial?</p>
+
+      <button onclick="respuesta(true, 'm3')">ChatGPT</button>
+      <button onclick="respuesta(false, 'm3')">Calculadora básica</button>
+      <button onclick="respuesta(false, 'm3')">Memoria USB</button>
+      <button onclick="respuesta(false, 'm3')">Mouse</button>
+
+      <p id="m3"></p>
+    </div>
+
+    <div class="card">
+      <h2>🏆 Progreso y Puntaje</h2>
+      <p id="puntaje">Puntaje: 0</p>
+      <div class="stars" id="estrellas">⭐</div>
+      <button onclick="guardarRanking()">Guardar en Ranking</button>
+    </div>
+
+    <div class="card">
+      <h2>📊 Ranking de Participantes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Participante</th>
+            <th>Puntaje</th>
+          </tr>
+        </thead>
+        <tbody id="tablaRanking"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>🤖 ChatBot Educativo</h2>
+      <p>
+        Aquí puedes integrar tu ChatBot de JotForm para resolver dudas y guiar a los usuarios.
+      </p>
+
+      <iframe src="https://www.jotform.com"></iframe>
+    </div>
+
+    <div class="card">
+      <h2>📘 Cómo usar la aplicación</h2>
+      <ul style="line-height: 2; padding-left: 20px;">
+        <li>1. Registra tu nombre.</li>
+        <li>2. Completa cada mundo educativo.</li>
+        <li>3. Obtén puntos y estrellas.</li>
+        <li>4. Guarda tu progreso en el ranking.</li>
+        <li>5. Usa el chatbot como asistente virtual.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    <h3>Créditos</h3>
+    <p><strong>Desarrollador:</strong> Carlos Yance</p>
+    <p><strong>Programa Académico:</strong> Ingeniería de Sistemas</p>
+    <p><strong>Asignatura:</strong> Tecnología Educativa</p>
+    <p><strong>Año:</strong> 2026</p>
+  </footer>
+
+  <script>
+    let puntaje = localStorage.getItem('puntaje') || 0;
+    puntaje = parseInt(puntaje);
+
+    actualizarPuntaje();
+    mostrarUsuario();
+    cargarRanking();
+
+    function guardarNombre() {
+      const nombre = document.getElementById('nombre').value;
+
+      if(nombre.trim() === '') {
+        alert('Ingresa un nombre');
+        return;
+      }
+
+      localStorage.setItem('usuario', nombre);
+      mostrarUsuario();
+    }
+
+    function mostrarUsuario() {
+      const usuario = localStorage.getItem('usuario');
+
+      if(usuario) {
+        document.getElementById('usuarioActual').innerHTML =
+          'Participante actual: <strong>' + usuario + '</strong>';
+      }
+    }
+
+    function respuesta(correcta, id) {
+      const resultado = document.getElementById(id);
+
+      if(correcta) {
+        resultado.innerHTML = '✅ ¡Correcto!';
+        resultado.className = 'success';
+        puntaje += 10;
+      } else {
+        resultado.innerHTML = '❌ Respuesta incorrecta';
+        resultado.className = 'error';
+      }
+
+      localStorage.setItem('puntaje', puntaje);
+      actualizarPuntaje();
+    }
+
+    function actualizarPuntaje() {
+      document.getElementById('puntaje').innerText = 'Puntaje: ' + puntaje;
+
+      let estrellas = '⭐';
+
+      if(puntaje >= 20) {
+        estrellas = '⭐⭐';
+      }
+
+      if(puntaje >= 30) {
+        estrellas = '⭐⭐⭐';
+      }
+
+      document.getElementById('estrellas').innerText = estrellas;
+    }
+
+    function guardarRanking() {
+      const usuario = localStorage.getItem('usuario');
+
+      if(!usuario) {
+        alert('Debes registrar un nombre');
+        return;
+      }
+
+      let ranking = JSON.parse(localStorage.getItem('ranking')) || [];
+
+      ranking.push({
+        nombre: usuario,
+        puntaje: puntaje
+      });
+
+      localStorage.setItem('ranking', JSON.stringify(ranking));
+
+      cargarRanking();
+    }
+
+    function cargarRanking() {
+      const tabla = document.getElementById('tablaRanking');
+      tabla.innerHTML = '';
+
+      let ranking = JSON.parse(localStorage.getItem('ranking')) || [];
+
+      ranking.sort((a,b) => b.puntaje - a.puntaje);
+
+      ranking.forEach(jugador => {
+        tabla.innerHTML += `
+          <tr>
+            <td>${jugador.nombre}</td>
+            <td>${jugador.puntaje}</td>
+          </tr>
+        `;
+      });
+    }
+  </script>
+
+</body>
+</html>
